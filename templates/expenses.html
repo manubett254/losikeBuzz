@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="expenses-page">
+    <h2>All Expenses</h2>
+    
+    <div class="table-actions">
+        <a href="{{ url_for('add_expense') }}" class="btn">Add New Expense</a>
+        <a href="{{ url_for('export_expenses') }}" class="btn">Export to CSV</a>
+    </div>
+    
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense['description'] }}</td>
+                    <td>{{ expense['category'] or 'General' }}</td>
+                    <td>KSh {{ "{:,}".format(expense['amount']) }}</td>
+                    <td>{{ expense['created_at'][:16] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No expenses recorded yet. <a href="{{ url_for('add_expense') }}">Add your first expense!</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if expenses %}
+    <div class="expenses-summary">
+        <h3>Expenses Summary</h3>
+        <div class="summary-cards">
+            {% set categories = {} %}
+            {% for expense in expenses %}
+                {% set category = expense['category'] or 'General' %}
+                {% if category not in categories %}
+                    {% set _ = categories.update({category: 0}) %}
+                {% endif %}
+                {% set _ = categories.update({category: categories[category] + expense['amount']}) %}
+            {% endfor %}
+            
+            {% for category, total in categories.items() %}
+            <div class="summary-card">
+                <h4>{{ category }}</h4>
+                <div class="amount">KSh {{ "{:,}".format(total) }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

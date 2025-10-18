@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="products-page">
+    <h2>Products Management</h2>
+    
+    <div class="page-layout">
+        <div class="form-section">
+            <h3>Add New Product</h3>
+            <form method="POST" class="product-form">
+                <div class="form-group">
+                    <label for="name">Product Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="size">Size/Weight</label>
+                    <input type="text" id="size" name="size" placeholder="e.g., 1kg, 500g, 250ml">
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Price (KSh) *</label>
+                    <input type="number" id="price" name="price" min="1" required>
+                </div>
+                
+                <button type="submit" class="btn">Add Product</button>
+            </form>
+        </div>
+        
+        <div class="list-section">
+            <h3>All Products</h3>
+            <div class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                            <th>Added</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product['name'] }}</td>
+                            <td>{{ product['size'] or '-' }}</td>
+                            <td>KSh {{ "{:,}".format(product['price']) }}</td>
+                            <td>{{ product['created_at'][:10] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center;">No products yet. Add your first product!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

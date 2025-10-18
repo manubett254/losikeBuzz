@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="receipts-page">
+    <h2>All Receipts</h2>
+    
+    <div class="table-actions">
+        <a href="{{ url_for('export_sales') }}" class="btn">Export to CSV</a>
+    </div>
+    
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Receipt ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for receipt in receipts %}
+                <tr>
+                    <td>#{{ receipt['id'] }}</td>
+                    <td>{{ receipt['name'] }} {{ receipt['size'] }}</td>
+                    <td>{{ receipt['quantity'] }}</td>
+                    <td>KSh {{ "{:,}".format(receipt['total']) }}</td>
+                    <td>{{ receipt['customer_name'] or 'Walk-in' }}</td>
+                    <td>{{ receipt['customer_phone'] or '-' }}</td>
+                    <td>{{ receipt['payment_method'] | title }}</td>
+                    <td>{{ receipt['created_at'][:16] }}</td>
+                    <td>
+                        <a href="{{ url_for('receipt', id=receipt['id']) }}" class="btn-small">View</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" style="text-align: center;">No receipts yet. <a href="{{ url_for('add_sale') }}">Record your first sale!</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt #{{ sale.id }} - Buzzing Nectar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='printable.css') }}">
+</head>
+<body>
+    <div class="receipt-container">
+        <header class="receipt-header">
+            <h1>🍯 Buzzing Nectar</h1>
+            <p>Pure Natural Honey</p>
+            <p class="receipt-id">Receipt #{{ sale.id }}</p>
+        </header>
+        
+        <div class="receipt-info">
+            <div class="info-row">
+                <span>Date:</span>
+                <span>{{ sale.created_at[:16] }}</span>
+            </div>
+            {% if sale.customer_name %}
+            <div class="info-row">
+                <span>Customer:</span>
+                <span>{{ sale.customer_name }}</span>
+            </div>
+            {% endif %}
+            {% if sale.customer_phone %}
+            <div class="info-row">
+                <span>Phone:</span>
+                <span>{{ sale.customer_phone }}</span>
+            </div>
+            {% endif %}
+            <div class="info-row">
+                <span>Payment:</span>
+                <span>{{ sale.payment_method | title }}</span>
+            </div>
+        </div>
+        
+        <div class="items-section">
+            <h3>Items</h3>
+            <div class="item-row header">
+                <span>Item</span>
+                <span>Qty</span>
+                <span>Price</span>
+                <span>Total</span>
+            </div>
+            <div class="item-row">
+                <span>{{ sale.name }} {{ sale.size }}</span>
+                <span>{{ sale.quantity }}</span>
+                <span>KSh {{ "{:,}".format(sale.price) }}</span>
+                <span>KSh {{ "{:,}".format(sale.total) }}</span>
+            </div>
+        </div>
+        
+        <div class="total-section">
+            <div class="total-row">
+                <span>Total Amount:</span>
+                <span>KSh {{ "{:,}".format(sale.total) }}</span>
+            </div>
+        </div>
+        
+        <footer class="receipt-footer">
+            <p>Thank you for your business!</p>
+            <p>Contact: 0712 345 678</p>
+            <p>🍯 Pure Honey 🍯</p>
+        </footer>
+        
+        <div class="print-actions no-print">
+            <button onclick="window.print()" class="btn">Print Receipt</button>
+            <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-print when page loads
+        window.onload = function() {
+            window.print();
+        };
+    </script>
+</body>
+</html>

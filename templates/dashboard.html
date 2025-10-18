@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Dashboard Overview</h2>
+    
+    <div class="card-grid">
+        <div class="card">
+            <h3>Total Sales</h3>
+            <div class="amount">KSh {{ "{:,}".format(total_sales) }}</div>
+        </div>
+        
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <div class="amount">KSh {{ "{:,}".format(total_expenses) }}</div>
+        </div>
+        
+        <div class="card">
+            <h3>Profit</h3>
+            <div class="amount {% if profit >= 0 %}positive{% else %}negative{% endif %}">
+                KSh {{ "{:,}".format(profit) }}
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Top Product</h3>
+            <div class="amount">
+                {% if top_product %}
+                    {{ top_product['name'] }} {{ top_product['size'] }}
+                    <small>({{ top_product['total_sold'] }} sold)</small>
+                {% else %}
+                    No sales yet
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="recent-activity">
+        <div class="activity-columns">
+            <div class="activity-column">
+                <h3>Recent Receipts</h3>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for receipt in recent_receipts %}
+                            <tr>
+                                <td>#{{ receipt['id'] }}</td>
+                                <td>{{ receipt['name'] }} {{ receipt['size'] }}</td>
+                                <td>KSh {{ "{:,}".format(receipt['total']) }}</td>
+                                <td>{{ receipt['customer_name'] or 'Walk-in' }}</td>
+                                <td>{{ receipt['created_at'][:16] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center;">No receipts yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="activity-column">
+                <h3>Recent Expenses</h3>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for expense in recent_expenses %}
+                            <tr>
+                                <td>{{ expense['description'] }}</td>
+                                <td>{{ expense['category'] or 'General' }}</td>
+                                <td>KSh {{ "{:,}".format(expense['amount']) }}</td>
+                                <td>{{ expense['created_at'][:16] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center;">No expenses yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
